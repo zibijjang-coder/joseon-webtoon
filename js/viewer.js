@@ -8,7 +8,7 @@ const EPINFO = WORK.episodes.find(e => e.no === EP);
 const PREV = WORK.episodes.find(e => e.no === EP - 1 && e.state === "open");
 const NEXT = WORK.episodes.find(e => e.no === EP + 1);
 const CUTS = (typeof EP_CUTS !== "undefined" && EP_CUTS[EP]) ? EP_CUTS[EP] : [];
-const CACHE_V = 7;
+const CACHE_V = 8;
 const LIKE_BASE = 3127 + (EP - 1) * 148;
 
 const KEY = {
