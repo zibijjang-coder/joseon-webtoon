@@ -32,52 +32,52 @@ const WORK = {
       teaser: "밤이 된 궁궐 담장 아래, 서연은 등불을 든 수문장들과 마주 선다. “이 문을 열 수 있는 건, 이 세상에 저 하나뿐입니다.”"
     },
     {
-      no: 3, title: "왕의 눈에 들다", date: "2026.12.21", state: "soon",
-      thumb: "img/ep3thumb.jpg",
-      teaser: "궁중 공방에 들어선 서연. 톱니와 구리관으로 만든 첫 기계가 한지 창호 사이 햇빛 아래에서 돌기 시작한다.",
+      no: 3, title: "왕의 눈에 들다", date: "2026.12.08", state: "open",
+      thumb: "img/ep3thumb.jpg?v=1", cuts: 50,
+      note: "3화 공개 · 50컷",
+      teaser: "궁중 공방에 들어선 서연. 톱니와 구리관으로 만든 첫 기계가 한지 창호 사이 햇빛 아래에서 돌기 시작한다."
+    },
+    {
+      no: 4, title: "공방의 첫 불꽃", date: "2026.12.14", state: "soon",
+      thumb: "img/ep4thumb.jpg",
+      teaser: "텃세와 몫의 구조. 서연은 말 대신 기록을 꺼낸다. “숫자는 사람을 편들지 않습니다. 그래서 공평합니다.”",
+      note: "12월 14일 공개 예정"
+    },
+    {
+      no: 5, title: "군기시의 밤", date: "2026.12.21", state: "soon",
+      thumb: "img/ep5thumb.jpg",
+      teaser: "무기 창고의 총통이 터졌다. 관리들은 “청에서 사면 된다”고 말한다. 서연은 창고 문을 연다.",
       note: "12월 21일 공개 예정"
     },
     {
-      no: 4, title: "공방의 첫 불꽃", date: "2026.12.28", state: "soon",
-      thumb: "img/ep4thumb.jpg",
-      teaser: "텃세와 몫의 구조. 서연은 말 대신 기록을 꺼낸다. “숫자는 사람을 편들지 않습니다. 그래서 공평합니다.”",
+      no: 6, title: "녹슨 총통", date: "2026.12.28", state: "soon",
+      thumb: "img/ep6thumb.jpg",
+      teaser: "첫 발은 성공, 두 번째가 터진다. 제 계산이 틀렸다 — 조선 숯은 산마다 달랐다.",
       note: "12월 28일 공개 예정"
     },
     {
-      no: 5, title: "군기시의 밤", date: "2027.01.04", state: "soon",
-      thumb: "img/ep5thumb.jpg",
-      teaser: "무기 창고의 총통이 터졌다. 관리들은 “청에서 사면 된다”고 말한다. 서연은 창고 문을 연다.",
+      no: 7, title: "값의 무게", date: "2027.01.04", state: "soon",
+      thumb: "img/ep7thumb.jpg",
+      teaser: "값이 오르고 사람이 몰린다. 이방이 돌아와 상인들을 협박하지만, 시장은 광장에서 투표한다.",
       note: "1월 4일 공개 예정"
     },
     {
-      no: 6, title: "녹슨 총통", date: "2027.01.11", state: "soon",
-      thumb: "img/ep6thumb.jpg",
-      teaser: "첫 발은 성공, 두 번째가 터진다. 제 계산이 틀렸다 — 조선 숯은 산마다 달랐다.",
+      no: 8, title: "상단의 역습", date: "2027.01.11", state: "soon",
+      thumb: "img/ep8thumb.jpg",
+      teaser: "송상단이 쇠값을 반값으로 떨어뜨린다. 반값 쇠가 반나절 만에 부러지는 것을, 저잣거리 전체가 본다.",
       note: "1월 11일 공개 예정"
     },
     {
-      no: 7, title: "값의 무게", date: "2027.01.18", state: "soon",
-      thumb: "img/ep7thumb.jpg",
-      teaser: "값이 오르고 사람이 몰린다. 이방이 돌아와 상인들을 협박하지만, 시장은 광장에서 투표한다.",
+      no: 9, title: "암행어사, 서준", date: "2027.01.18", state: "soon",
+      thumb: "img/ep9thumb.jpg",
+      teaser: "처마 밑의 남자가 이름을 밝힌다. “이 여자는 내가 감시한다.” 그 말이 그녀를 품었다.",
       note: "1월 18일 공개 예정"
     },
     {
-      no: 8, title: "상단의 역습", date: "2027.01.25", state: "soon",
-      thumb: "img/ep8thumb.jpg",
-      teaser: "송상단이 쇠값을 반값으로 떨어뜨린다. 반값 쇠가 반나절 만에 부러지는 것을, 저잣거리 전체가 본다.",
-      note: "1월 25일 공개 예정"
-    },
-    {
-      no: 9, title: "암행어사, 서준", date: "2027.02.01", state: "soon",
-      thumb: "img/ep9thumb.jpg",
-      teaser: "처마 밑의 남자가 이름을 밝힌다. “이 여자는 내가 감시한다.” 그 말이 그녀를 품었다.",
-      note: "2월 1일 공개 예정"
-    },
-    {
-      no: 10, title: "판을 뒤집는 자", date: "2027.02.08", state: "soon",
+      no: 10, title: "판을 뒤집는 자", date: "2027.01.25", state: "soon",
       thumb: "img/ep10thumb.jpg",
       teaser: "이방이 끌려간다. 저잣거리의 마지막 사이다, 그리고 궁궐로 가는 가마.",
-      note: "2월 8일 공개 예정"
+      note: "1월 25일 공개 예정"
     }
   ],
   picks: [
