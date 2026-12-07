@@ -9,6 +9,7 @@ const PREV = WORK.episodes.find(e => e.no === EP - 1 && e.state === "open");
 const NEXT = WORK.episodes.find(e => e.no === EP + 1);
 const CUTS = (typeof EP_CUTS !== "undefined" && EP_CUTS[EP]) ? EP_CUTS[EP] : [];
 const CACHE_V = 1;
+const LIKE_BASE = 3127 + (EP - 1) * 148;
 
 const KEY = {
   like: "jw.like",
@@ -78,7 +79,6 @@ $("#vcText").placeholder = `${EP}화를 읽은 소감을 남겨 주세요 (최�
       <button class="btn ghost" onclick="openRate()">★ 별점 주기</button>
       <button class="btn ghost" onclick="toggleLike()"><span id="likeIcon">🤍</span> <span id="likeLabel">좋아요</span></button>`;
   }
-  syncLike();
 })();
 
 /* ---------- bottom nav ---------- */
@@ -166,7 +166,6 @@ function toggleAuto() {
 }
 
 /* ---------- like ---------- */
-const LIKE_BASE = 3127 + (EP - 1) * 148;
 function toggleLike() {
   const on = localStorage.getItem(KEY.like) === "1";
   localStorage.setItem(KEY.like, on ? "0" : "1");
