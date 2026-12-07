@@ -33,13 +33,14 @@ img{display:block;max-width:100%}
   max-width:1120px;margin:0 auto;padding:0 20px;height:58px;
   display:flex;align-items:center;gap:26px;
 }
-.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;letter-spacing:-.5px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:-.4px;line-height:1.08}
+.brand>span:last-child{display:flex;flex-direction:column}
 .brand .mark{
   width:28px;height:28px;border-radius:9px;background:var(--green);
   display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900;
   box-shadow:0 3px 10px rgba(0,220,100,.35);
 }
-.brand small{font-weight:700;font-size:11px;color:var(--green-dark);letter-spacing:1.5px}
+.brand small{font-weight:800;font-size:9px;color:var(--green-dark);letter-spacing:1.1px}
 .topnav{display:flex;gap:20px;font-size:14px;font-weight:700;color:#555}
 .topnav a.on{color:var(--ink);position:relative}
 .topnav a.on::after{
@@ -64,7 +65,7 @@ img{display:block;max-width:100%}
   background:linear-gradient(90deg,rgba(8,8,12,.88) 0%,rgba(8,8,12,.55) 38%,rgba(8,8,12,0) 70%),
              linear-gradient(0deg,rgba(8,8,12,.75),rgba(8,8,12,0) 45%);
 }
-.hero .hero-txt{position:absolute;left:34px;bottom:30px;color:#fff;max-width:560px}
+.hero .hero-txt{position:absolute;left:34px;bottom:104px;color:#fff;max-width:600px}
 .hero .kicker{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:800;
   color:#0b0b0f;background:#ffe89c;padding:4px 10px;border-radius:999px;margin-bottom:12px}
 .hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,42px);font-weight:900;letter-spacing:-1px;

@@ -21,7 +21,7 @@ const WORK = {
   episodes: [
     {
       no: 1, title: "쇠를 아는 여자", date: "2026.12.07", state: "open",
-      thumb: "img/ep1/009.jpg", cuts: 11,
+      thumb: "img/ep1thumb.jpg", cuts: 11,
       note: "1화 공개 · 11컷"
     },
     {
