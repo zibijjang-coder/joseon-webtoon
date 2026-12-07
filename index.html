@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조선 아씨, 판을 뒤집다 — 지비</title>
+<meta name="description" content="현대 지식 × 조선 과거회귀 사이다 웹툰. 실험실 사고로 1792년 한양에 떨어진 화학·소재공학 연구원 강서연의 첫 반격.">
+<meta property="og:title" content="조선 아씨, 판을 뒤집다">
+<meta property="og:description" content="쇠를 아는 여자가 조선의 판을 뒤집는다. 1화 공개.">
+<meta property="og:image" content="https://zibijjang-coder.github.io/joseon-webtoon/img/banner.jpg">
+<meta name="theme-color" content="#00dc64">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2300dc64'/><text x='50%25' y='54%25' font-size='34' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='900' fill='white'>조</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="mark">조</span>
+      <span>조선웹툰<br><small>JOSEON WEBTOON</small></span>
+    </a>
+    <nav class="topnav">
+      <a class="on" href="index.html">홈</a>
+      <a href="#episodes">회차</a>
+      <a href="#about">작품정보</a>
+      <a href="#comments">댓글</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="icon-btn" aria-label="검색" onclick="toast('검색은 준비 중이에요 📚')">🔍</button>
+    <button class="icon-btn" aria-label="마이페이지" onclick="toast('내 서재 · 관심 작품은 이 브라우저에 저장돼요')">👤</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <img src="img/banner.jpg" alt="조선 아씨, 판을 뒤집다 대표 이미지">
+    <div class="veil"></div>
+    <div class="hero-txt">
+      <span class="kicker">⚔️ 지비 신작 · 매주 월요일</span>
+      <h1>조선 아씨,<br><em>판을 뒤집다</em></h1>
+      <div class="sub">현대 지식 × 조선 과거회귀 · 사이다 대서사</div>
+      <div class="meta">
+        <span class="chip">시대극</span>
+        <span class="chip">판타지</span>
+        <span class="chip">사이다</span>
+        <span class="chip">1화 공개</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile">
+    <img class="thumb" src="img/cover.jpg" alt="표지">
+    <div class="who">
+      <h2>조선 아씨, 판을 뒤집다</h2>
+      <div class="author">글·그림 <b>지비</b> · 전체연령가 · 매주 월요일 연재</div>
+      <div class="row">
+        <span class="stars"><span class="star">★</span> <span id="ratingVal">9.9</span>
+          <small id="ratingCount">(1,247명)</small></span>
+        <span class="tagya" id="interestCount">관심 2,182</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="viewer.html?ep=1">▶ 1화 보기</a>
+        <button class="btn ghost heart" id="heartBtn" onclick="toggleHeart()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>
+          </svg>
+          <span id="heartLabel">관심</span>
+        </button>
+        <button class="btn ghost" onclick="shareWork()">🔗 공유</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card" id="about">
+      <h3><span class="dot"></span>작품 소개</h3>
+      <div id="synopsis"></div>
+      <div class="tags" id="tags"></div>
+    </section>
+
+    <section class="card">
+      <h3><span class="dot"></span>작품 정보</h3>
+      <div class="spec">
+        <div><span>연재일</span><strong>매주 월요일</strong></div>
+        <div><span>장르</span><strong>시대극 · 판타지 · 사이다</strong></div>
+        <div><span>연령</span><strong>전체연령가</strong></div>
+        <div><span>별점</span><strong>★ 9.9 / 10</strong></div>
+        <div><span>연재 시작</span><strong>2026.12.07</strong></div>
+        <div><span>총 회차</span><strong>1화 공개 · 2화 예정</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3><span class="dot"></span>등장인물</h3>
+      <div id="picks"></div>
+    </section>
+
+    <section class="card" id="episodes">
+      <div class="ep-head">
+        <h3 style="margin:0"><span class="dot"></span>회차 <span style="color:#b5b5b5;font-weight:700;font-size:14px" id="epCount"></span></h3>
+        <span class="sort">최신순 ▾</span>
+      </div>
+      <div class="eplist" id="eplist"></div>
+      <div class="notice">🔒 2화부터는 연재 예정 회차예요. 공개일에 알림을 보내드릴게요.</div>
+    </section>
+
+    <section class="card" id="comments">
+      <h3><span class="dot"></span>독자 댓글 <span style="color:#b5b5b5;font-weight:700;font-size:14px" id="cmtCount"></span></h3>
+      <div id="homeComments"></div>
+      <a class="btn ghost" style="margin-top:14px;width:100%" href="viewer.html?ep=1#comments">1화 댓글 쓰러 가기</a>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div>© 2026 지비 · 조선웹툰 — 이 페이지의 모든 컷은 창작 이미지입니다.</div>
+  <div>문의 · <b>@jibi1</b></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="sheet">
+    <img id="mImg" src="img/teaser2.jpg" alt="">
+    <div class="pad">
+      <h4 id="mTitle">2화 · 열쇠를 쥔 자</h4>
+      <div class="desc" id="mDesc"></div>
+      <div class="acts">
+        <button class="btn ghost" onclick="closeModal()">닫기</button>
+        <a class="btn primary" href="viewer.html?ep=1">1화 다시 보기</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
