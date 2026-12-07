@@ -21,18 +21,18 @@ const WORK = {
   episodes: [
     {
       no: 1, title: "쇠를 아는 여자", date: "2026.12.07", state: "open",
-      thumb: "img/ep1thumb.jpg", cuts: 11,
+      thumb: "img/ep1thumb.jpg?v=2", cuts: 11,
       note: "1화 공개 · 11컷"
     },
     {
       no: 2, title: "열쇠를 쥔 자", date: "2026.12.14", state: "soon",
-      thumb: "img/teaser2.jpg",
+      thumb: "img/teaser2.jpg?v=2",
       teaser: "밤이 된 궁궐 담장 아래, 서연은 등불을 든 수문장들과 마주 선다. “이 문을 열 수 있는 건, 이 세상에 저 하나뿐입니다.”",
       note: "12월 14일 공개 예정"
     },
     {
       no: 3, title: "왕의 눈에 들다", date: "2026.12.21", state: "soon",
-      thumb: "img/teaser3.jpg",
+      thumb: "img/teaser3.jpg?v=2",
       teaser: "궁중 공방에 들어선 서연. 톱니와 구리관으로 만든 첫 기계가 한지 창호 사이 햇빛 아래에서 돌기 시작한다.",
       note: "12월 21일 공개 예정"
     }
