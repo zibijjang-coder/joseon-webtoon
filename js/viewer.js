@@ -55,11 +55,12 @@ function timeAgo(t) {
 let hintShown = false;
 function toggleBars() {
   const hidden = document.body.classList.toggle("bars-hidden");
-  if (!hidden && !hintShown) {
+  if (hidden && !hintShown) {
     hintShown = true;
     const h = $("#tapHint");
+    h.textContent = "화면을 다시 탭하면 메뉴가 나타납니다";
     h.classList.add("show");
-    setTimeout(() => h.classList.remove("show"), 1600);
+    setTimeout(() => h.classList.remove("show"), 1900);
   }
 }
 $("#stage").addEventListener("click", e => {
@@ -191,6 +192,8 @@ function addComment(fromSheet) {
   });
   saveComments(list);
   textEl.value = "";
+  const hintEl = fromSheet ? $("#vcHint2") : $("#vcHint");
+  if (hintEl) hintEl.textContent = "0 / 300";
   if (fromSheet) $("#vcName2").value = nameEl.value;
   else $("#vcName").value = nameEl.value;
   renderComments();
