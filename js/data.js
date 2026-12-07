@@ -33,7 +33,7 @@ const WORK = {
     },
     {
       no: 3, title: "왕의 눈에 들다", date: "2026.12.08", state: "open",
-      thumb: "img/ep3thumb.jpg?v=1", cuts: 50,
+      thumb: "img/ep3thumb.jpg?v=2", cuts: 50,
       note: "3화 공개 · 50컷",
       teaser: "궁중 공방에 들어선 서연. 톱니와 구리관으로 만든 첫 기계가 한지 창호 사이 햇빛 아래에서 돌기 시작한다."
     },
