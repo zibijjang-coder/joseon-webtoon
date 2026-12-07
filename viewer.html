@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<title>1화 · 쇠를 아는 여자 — 조선 아씨, 판을 뒤집다</title>
+<title>조선 아씨, 판을 뒤집다 — 조선웹툰</title>
 <meta name="theme-color" content="#111">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2300dc64'/><text x='50%25' y='54%25' font-size='34' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='900' fill='white'>조</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11">
-<link rel="stylesheet" href="css/viewer.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/viewer.css?v=12">
 </head>
 <body class="viewer-body">
 
@@ -31,21 +31,20 @@
 <main class="vstage" id="stage">
   <div class="vcolumn" id="column">
     <div class="vephead">
-      <div class="vepno">EP. 01</div>
-      <h1>쇠를 아는 여자</h1>
-      <div class="vepmeta">2026.12.07 · <b>50컷</b> · 조선 아씨, 판을 뒤집다 · 글·그림 지비</div>
+      <div class="vepno" id="vepno">EP. 01</div>
+      <h1 id="vepTitle">쇠를 아는 여자</h1>
+      <div class="vepmeta" id="vepMeta">2026.12.07 · <b>50컷</b> · 조선 아씨, 판을 뒤집다 · 글·그림 지비</div>
     </div>
     <div id="cuts"></div>
 
     <section class="vend">
       <div class="vend-inner">
         <div class="vend-emoji">⚔️</div>
-        <h2>1화가 끝났어요</h2>
-        <p>재밌게 보셨다면 별점과 좋아요로 응원해 주세요.<br>2화 &lt;열쇠를 쥔 자&gt;는 12월 14일 월요일에 공개됩니다.</p>
-        <div class="vend-acts">
+        <h2 id="vendTitle">1화가 끝났어요</h2>
+        <p id="vendDesc">재밌게 보셨다면 별점과 좋아요로 응원해 주세요.</p>
+        <div class="vend-acts" id="vendActs">
           <button class="btn primary" onclick="openRate()">★ 별점 주기</button>
           <button class="btn ghost" onclick="toggleLike()"><span id="likeIcon">🤍</span> <span id="likeLabel">좋아요</span></button>
-          <button class="btn ghost" onclick="openTeaser(2)">2화 예고 보기</button>
         </div>
       </div>
     </section>
@@ -58,7 +57,7 @@
       <div id="vcList"></div>
       <div class="vc-form">
         <input id="vcName" maxlength="12" placeholder="닉네임" value="독자">
-        <textarea id="vcText" maxlength="300" placeholder="1화를 읽은 소감을 남겨 주세요 (최대 300자)"></textarea>
+        <textarea id="vcText" maxlength="300" placeholder="이 화를 읽은 소감을 남겨 주세요 (최대 300자)"></textarea>
         <div class="vc-form-row">
           <span class="vc-hint" id="vcHint">0 / 300</span>
           <button class="btn primary" onclick="addComment()">등록</button>
@@ -70,9 +69,9 @@
 
 <!-- 하단 툴바 -->
 <nav class="vtool vbottom" id="bottomBar">
-  <button class="vnav" onclick="toast('첫 화예요 🙂')">◀ 이전화</button>
+  <span class="vnav" id="navPrev" style="opacity:.45">◀ 첫 화</span>
   <a class="vnav mid" href="index.html">☰ 목록</a>
-  <button class="vnav" onclick="openTeaser(2)">다음화 ▶</button>
+  <button class="vnav" id="navNext" onclick="openTeaser(2)">다음화 ▶</button>
   <button class="vside" onclick="toggleLike()"><span id="likeIcon2">🤍</span><small>좋아요</small></button>
   <button class="vside" onclick="openComments()">💬<small id="cmtBadge">0</small></button>
 </nav>
@@ -122,9 +121,9 @@
 <!-- 예고 -->
 <div class="modal" id="teaserModal" onclick="if(event.target===this)closeTeaser()">
   <div class="sheet">
-    <img id="tImg" src="img/ep2thumb.jpg?v=2" alt="">
+    <img id="tImg" src="img/ep3thumb.jpg?v=2" alt="">
     <div class="pad">
-      <h4 id="tTitle">2화 · 열쇠를 쥔 자</h4>
+      <h4 id="tTitle">3화 · 왕의 눈에 들다</h4>
       <div class="desc" id="tDesc"></div>
       <div class="acts">
         <button class="btn ghost" onclick="closeTeaser()">닫기</button>
@@ -136,7 +135,8 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="js/data.js?v=11"></script>
-<script src="js/viewer.js?v=11"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/cuts.js?v=1"></script>
+<script src="js/viewer.js?v=12"></script>
 </body>
 </html>

@@ -1,62 +1,20 @@
-/* ===== viewer ===== */
-const CUTS = [
-  { f: "001.jpg", w: 900, h: 1200 },
-  { f: "002.jpg", w: 900, h: 800 },
-  { f: "003.jpg", w: 900, h: 980 },
-  { f: "004.jpg", w: 900, h: 860 },
-  { f: "005.jpg", w: 900, h: 720 },
-  { f: "006.jpg", w: 900, h: 1080 },
-  { f: "007.jpg", w: 900, h: 700 },
-  { f: "008.jpg", w: 900, h: 780 },
-  { f: "009.jpg", w: 900, h: 820 },
-  { f: "010.jpg", w: 900, h: 880 },
-  { f: "011.jpg", w: 900, h: 760 },
-  { f: "012.jpg", w: 900, h: 940 },
-  { f: "013.jpg", w: 900, h: 900 },
-  { f: "014.jpg", w: 900, h: 820 },
-  { f: "015.jpg", w: 900, h: 660 },
-  { f: "016.jpg", w: 900, h: 760 },
-  { f: "017.jpg", w: 900, h: 900 },
-  { f: "018.jpg", w: 900, h: 780 },
-  { f: "019.jpg", w: 900, h: 700 },
-  { f: "020.jpg", w: 900, h: 1000 },
-  { f: "021.jpg", w: 900, h: 1000 },
-  { f: "022.jpg", w: 900, h: 760 },
-  { f: "023.jpg", w: 900, h: 860 },
-  { f: "024.jpg", w: 900, h: 700 },
-  { f: "025.jpg", w: 900, h: 700 },
-  { f: "026.jpg", w: 900, h: 940 },
-  { f: "027.jpg", w: 900, h: 660 },
-  { f: "028.jpg", w: 900, h: 640 },
-  { f: "029.jpg", w: 900, h: 1040 },
-  { f: "030.jpg", w: 900, h: 1080 },
-  { f: "031.jpg", w: 900, h: 820 },
-  { f: "032.jpg", w: 900, h: 700 },
-  { f: "033.jpg", w: 900, h: 900 },
-  { f: "034.jpg", w: 900, h: 760 },
-  { f: "035.jpg", w: 900, h: 1080 },
-  { f: "036.jpg", w: 900, h: 900 },
-  { f: "037.jpg", w: 900, h: 1180 },
-  { f: "038.jpg", w: 900, h: 880 },
-  { f: "039.jpg", w: 900, h: 820 },
-  { f: "040.jpg", w: 900, h: 860 },
-  { f: "041.jpg", w: 900, h: 1040 },
-  { f: "042.jpg", w: 900, h: 660 },
-  { f: "043.jpg", w: 900, h: 860 },
-  { f: "044.jpg", w: 900, h: 1040 },
-  { f: "045.jpg", w: 900, h: 900 },
-  { f: "046.jpg", w: 900, h: 760 },
-  { f: "047.jpg", w: 900, h: 980 },
-  { f: "048.jpg", w: 900, h: 1040 },
-  { f: "049.jpg", w: 900, h: 760 },
-  { f: "050.jpg", w: 900, h: 1180 }
-];
+/* ===== viewer (회차별) ===== */
+const EP = (() => {
+  const n = parseInt(new URLSearchParams(location.search).get("ep") || "1", 10);
+  const ep = WORK.episodes.find(e => e.no === n && e.state === "open");
+  return ep ? ep.no : 1;
+})();
+const EPINFO = WORK.episodes.find(e => e.no === EP);
+const PREV = WORK.episodes.find(e => e.no === EP - 1 && e.state === "open");
+const NEXT = WORK.episodes.find(e => e.no === EP + 1);
+const CUTS = (typeof EP_CUTS !== "undefined" && EP_CUTS[EP]) ? EP_CUTS[EP] : [];
+const CACHE_V = 1;
 
 const KEY = {
   like: "jw.like",
   rate: "jw.rate",
-  comments: "jw.comments.ep1",
-  scroll: "jw.pos.ep1",
+  comments: "jw.comments.ep" + EP,
+  scroll: "jw.pos.ep" + EP,
   auto: "jw.auto"
 };
 
@@ -81,13 +39,63 @@ function timeAgo(t) {
   return Math.floor(d / 86400) + "일 전";
 }
 
+/* ---------- episode header ---------- */
+document.title = `${EP}화 · ${EPINFO.title} — ${WORK.title}`;
+$("#vtName").textContent = `${EP}화 · ${EPINFO.title}`;
+$("#vepno").textContent = `EP. ${String(EP).padStart(2, "0")}`;
+$("#vepTitle").textContent = EPINFO.title;
+$("#vepMeta").textContent = `${EPINFO.date} · ${EPINFO.cuts}컷 · ${WORK.title} · 글·그림 ${WORK.author}`;
+$("#vcText").placeholder = `${EP}화를 읽은 소감을 남겨 주세요 (최대 300자)`;
+
 /* ---------- cuts ---------- */
 (function renderCuts() {
   const box = $("#cuts");
   box.innerHTML = CUTS.map((c, i) => `
-    <img src="img/ep1/${c.f}?v=6" width="${c.w}" height="${c.h}"
-         alt="1화 ${i + 1}번째 컷" ${i < 2 ? "" : 'loading="lazy"'} decoding="async">
+    <img src="img/ep${EP}/${c.f}?v=${CACHE_V}" width="${c.w}" height="${c.h}"
+         alt="${EP}화 ${i + 1}번째 컷" ${i < 2 ? "" : 'loading="lazy"'} decoding="async">
   `).join("");
+})();
+
+/* ---------- end of episode / next ---------- */
+(function renderEnd() {
+  const h2 = $("#vendTitle"), p = $("#vendDesc"), acts = $("#vendActs");
+  h2.textContent = `${EP}화가 끝났어요`;
+  if (NEXT && NEXT.state === "open") {
+    p.innerHTML = `다음 화 &lt;${NEXT.title}&gt;도 바로 볼 수 있어요.`;
+    acts.innerHTML = `
+      <button class="btn ghost" onclick="openRate()">★ 별점 주기</button>
+      <button class="btn ghost" onclick="toggleLike()"><span id="likeIcon">🤍</span> <span id="likeLabel">좋아요</span></button>
+      <a class="btn primary" href="viewer.html?ep=${NEXT.no}">${NEXT.no}화 이어 보기 →</a>`;
+  } else if (NEXT) {
+    p.innerHTML = `다음 화 &lt;${NEXT.title}&gt;는 ${NEXT.date} 공개 예정이에요.`;
+    acts.innerHTML = `
+      <button class="btn ghost" onclick="openRate()">★ 별점 주기</button>
+      <button class="btn ghost" onclick="toggleLike()"><span id="likeIcon">🤍</span> <span id="likeLabel">좋아요</span></button>
+      <button class="btn ghost" onclick="openTeaser(${NEXT.no})">${NEXT.no}화 예고 보기</button>`;
+  } else {
+    p.textContent = "마지막 화까지 읽으셨어요.";
+    acts.innerHTML = `
+      <button class="btn ghost" onclick="openRate()">★ 별점 주기</button>
+      <button class="btn ghost" onclick="toggleLike()"><span id="likeIcon">🤍</span> <span id="likeLabel">좋아요</span></button>`;
+  }
+  syncLike();
+})();
+
+/* ---------- bottom nav ---------- */
+(function renderNav() {
+  const prevBtn = $("#navPrev"), nextBtn = $("#navNext");
+  if (PREV) {
+    prevBtn.outerHTML = `<a class="vnav" id="navPrev" href="viewer.html?ep=${PREV.no}">◀ ${PREV.no}화</a>`;
+  } else {
+    prevBtn.outerHTML = `<span class="vnav" id="navPrev" style="opacity:.45">◀ 첫 화</span>`;
+  }
+  if (NEXT && NEXT.state === "open") {
+    nextBtn.outerHTML = `<a class="vnav" id="navNext" href="viewer.html?ep=${NEXT.no}">${NEXT.no}화 ▶</a>`;
+  } else if (NEXT) {
+    nextBtn.outerHTML = `<button class="vnav" id="navNext" onclick="openTeaser(${NEXT.no})">${NEXT.no}화 ▶</button>`;
+  } else {
+    nextBtn.outerHTML = `<span class="vnav" id="navNext" style="opacity:.45">마지막 화 ▶</span>`;
+  }
 })();
 
 /* ---------- toolbars / tap ---------- */
@@ -108,14 +116,12 @@ $("#stage").addEventListener("click", e => {
 });
 
 /* ---------- scroll progress, top button, save position ---------- */
-let lastY = 0;
 function onScroll() {
   const doc = document.documentElement;
   const max = doc.scrollHeight - window.innerHeight;
   const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
   $("#progressBar").style.width = (p * 100).toFixed(2) + "%";
   $("#toTop").classList.toggle("show", window.scrollY > 900);
-  lastY = window.scrollY;
 }
 window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("scroll", () => {
@@ -153,14 +159,14 @@ function toggleAuto() {
     const whole = Math.floor(acc);
     if (whole > 0) { window.scrollBy(0, whole); acc -= whole; }
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    if (atEnd) { toggleAuto(); toast("1화 끝까지 읽었어요 ⚔️"); return; }
+    if (atEnd) { toggleAuto(); toast(`${EP}화 끝까지 읽었어요 ⚔️`); return; }
     autoRAF = requestAnimationFrame(step);
   };
   autoRAF = requestAnimationFrame(step);
 }
 
 /* ---------- like ---------- */
-const LIKE_BASE = 3127;
+const LIKE_BASE = 3127 + (EP - 1) * 148;
 function toggleLike() {
   const on = localStorage.getItem(KEY.like) === "1";
   localStorage.setItem(KEY.like, on ? "0" : "1");
@@ -204,7 +210,7 @@ function openTeaser(no) {
   if (!ep) return;
   $("#tImg").src = ep.thumb;
   $("#tTitle").textContent = `${ep.no}화 · ${ep.title} (${ep.date} 공개 예정)`;
-  $("#tDesc").textContent = ep.teaser;
+  $("#tDesc").textContent = ep.teaser || "";
   $("#teaserModal").classList.add("open");
 }
 function closeTeaser() { $("#teaserModal").classList.remove("open"); }
@@ -246,7 +252,7 @@ function likeComment(id) {
   saveComments(list);
   renderComments();
 }
-function commentHTML(c, best, inSheet) {
+function commentHTML(c, best) {
   return `<div class="vc-item">
     <div class="av">${escapeHtml((c.name || "독")[0])}</div>
     <div style="flex:1;min-width:0">
@@ -265,8 +271,8 @@ function renderComments() {
     ? [...list].sort((a, b) => (b.like || 0) - (a.like || 0))[0].id
     : null;
   const html = list.length
-    ? list.map(c => commentHTML(c, c.id === bestId && (c.like || 0) > 0, false)).join("")
-    : `<div class="vc-empty">아직 댓글이 없어요. 1화의 첫 댓글을 남겨 보세요!</div>`;
+    ? list.map(c => commentHTML(c, c.id === bestId && (c.like || 0) > 0)).join("")
+    : `<div class="vc-empty">아직 댓글이 없어요. ${EP}화의 첫 댓글을 남겨 보세요!</div>`;
   $("#vcList").innerHTML = html;
   $("#vcCount").textContent = list.length;
   $("#sheetCount").textContent = list.length;

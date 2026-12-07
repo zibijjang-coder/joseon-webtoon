@@ -1,9 +1,11 @@
 /* ---------- home ---------- */
 const LS = {
   heart: "jw.heart",
-  rating: "jw.rating",
-  comments: "jw.comments.ep1"
+  rating: "jw.rating"
 };
+const OPEN_EPS = WORK.episodes.filter(e => e.state === "open");
+const LATEST = OPEN_EPS[OPEN_EPS.length - 1] || WORK.episodes[0];
+LS.comments = "jw.comments.ep" + LATEST.no;
 
 function toast(msg) {
   const t = document.getElementById("toast");
@@ -33,7 +35,7 @@ function render() {
     </div>`).join("");
 
   document.getElementById("epCount").textContent =
-    `(총 ${WORK.totalEpisodes}화 · 1화 공개 · 50컷)`;
+    `(총 ${WORK.totalEpisodes}화 · ${LATEST.no}화 공개 · ${LATEST.cuts}컷)`;
 
   document.getElementById("eplist").innerHTML = WORK.episodes.map(ep => {
     const open = ep.state === "open";
@@ -63,21 +65,34 @@ function render() {
           <div class="m">${timeAgo(c.t)} · ♥ ${c.like || 0}</div>
         </div>
       </div>`).join("")
-    : `<div style="color:#a2a2a2;font-size:13.5px">아직 댓글이 없어요. 1화를 읽고 첫 댓글을 남겨 보세요!</div>`;
+    : `<div style="color:#a2a2a2;font-size:13.5px">아직 댓글이 없어요. ${LATEST.no}화를 읽고 첫 댓글을 남겨 보세요!</div>`;
 
   // rating shown on the cover
   const r = localStorage.getItem(LS.rating);
   if (r) document.getElementById("ratingVal").textContent = Number(r).toFixed(1);
   syncHeart();
+
+  // 최신 회차 기준 표기 갱신
+  const cta = document.getElementById("mainCta");
+  if (cta) { cta.textContent = `▶ ${LATEST.no}화 보기`; cta.href = "viewer.html?ep=" + LATEST.no; }
+  const chip = document.getElementById("heroChip");
+  if (chip) chip.textContent = `${LATEST.no}화 ${LATEST.cuts}컷 공개`;
+  const total = document.getElementById("totalEp");
+  if (total) total.textContent = `총 ${WORK.totalEpisodes}화 · ${LATEST.no}화 공개(${LATEST.cuts}컷)`;
+  const cmtLink = document.getElementById("cmtLink");
+  if (cmtLink) {
+    cmtLink.textContent = `${LATEST.no}화 댓글 쓰러 가기`;
+    cmtLink.href = `viewer.html?ep=${LATEST.no}#comments`;
+  }
 }
 
 function openEp(no) {
   const ep = WORK.episodes.find(e => e.no === no);
-  if (ep.state === "open") { location.href = "viewer.html?ep=1"; return; }
+  if (ep.state === "open") { location.href = "viewer.html?ep=" + ep.no; return; }
   document.getElementById("mImg").src = ep.thumb;
   document.getElementById("mTitle").textContent = `${ep.no}화 · ${ep.title} (${ep.date} 공개 예정)`;
   document.getElementById("mDesc").textContent = ep.teaser +
-    " 2화는 공개일에 이 페이지에서 가장 먼저 열립니다.";
+    ` ${ep.no}화는 공개일에 이 페이지에서 가장 먼저 열립니다.`;
   document.getElementById("modal").classList.add("open");
 }
 function closeModal() { document.getElementById("modal").classList.remove("open"); }

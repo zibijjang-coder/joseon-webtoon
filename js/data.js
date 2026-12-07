@@ -26,10 +26,10 @@ const WORK = {
       note: "1화 공개 · 50컷"
     },
     {
-      no: 2, title: "열쇠를 쥔 자", date: "2026.12.14", state: "soon",
-      thumb: "img/ep2thumb.jpg",
-      teaser: "밤이 된 궁궐 담장 아래, 서연은 등불을 든 수문장들과 마주 선다. “이 문을 열 수 있는 건, 이 세상에 저 하나뿐입니다.”",
-      note: "12월 14일 공개 예정"
+      no: 2, title: "열쇠를 쥔 자", date: "2026.12.08", state: "open",
+      thumb: "img/ep2thumb.jpg?v=2", cuts: 50,
+      note: "2화 공개 · 50컷",
+      teaser: "밤이 된 궁궐 담장 아래, 서연은 등불을 든 수문장들과 마주 선다. “이 문을 열 수 있는 건, 이 세상에 저 하나뿐입니다.”"
     },
     {
       no: 3, title: "왕의 눈에 들다", date: "2026.12.21", state: "soon",
