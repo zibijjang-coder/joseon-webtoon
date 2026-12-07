@@ -45,7 +45,7 @@ function render() {
       <img class="mini" src="${ep.thumb}" alt="">
       <div class="txt">
         <div class="t">${ep.no}화 · ${ep.title}</div>
-        <div class="d">${ep.date} · ${open ? ep.note : ep.note}</div>
+        <div class="d">${open ? ep.date + " · " + ep.note : ep.note}</div>
       </div>
       ${badge}
     </div>`;
