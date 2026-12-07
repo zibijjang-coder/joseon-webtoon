@@ -45,7 +45,7 @@ const WORK = {
     },
     {
       no: 5, title: "군기시의 밤", date: "2026.12.08", state: "open",
-      thumb: "img/ep5thumb.jpg?v=2", cuts: 50,
+      thumb: "img/ep5thumb.jpg?v=3", cuts: 50,
       note: "5화 공개 · 50컷",
       teaser: "터진 총통의 단면은 말해 준다 — 기포, 찌꺼기, 급랭 실패. 밤새 창고에서, 아무도 못 살린 세 자루가 살아 돌아온다."
     },
