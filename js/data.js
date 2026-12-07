@@ -27,7 +27,7 @@ const WORK = {
     },
     {
       no: 2, title: "열쇠를 쥔 자", date: "2026.12.08", state: "open",
-      thumb: "img/ep2thumb.jpg?v=2", cuts: 50,
+      thumb: "img/ep2thumb.jpg?v=3", cuts: 50,
       note: "2화 공개 · 50컷",
       teaser: "밤이 된 궁궐 담장 아래, 서연은 등불을 든 수문장들과 마주 선다. “이 문을 열 수 있는 건, 이 세상에 저 하나뿐입니다.”"
     },
