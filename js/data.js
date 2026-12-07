@@ -7,6 +7,7 @@ const WORK = {
   genre: ["시대극", "판타지", "사이다", "로맨스"],
   age: "전체연령가",
   serial: "매주 월요일 연재",
+  totalEpisodes: 50,
   rating: 9.9,
   ratingCount: 1247,
   interest: 2182,
@@ -21,26 +22,68 @@ const WORK = {
   episodes: [
     {
       no: 1, title: "쇠를 아는 여자", date: "2026.12.07", state: "open",
-      thumb: "img/ep1thumb.jpg?v=3", cuts: 11,
-      note: "1화 공개 · 11컷"
+      thumb: "img/ep1thumb.jpg?v=4", cuts: 50,
+      note: "1화 공개 · 50컷"
     },
     {
       no: 2, title: "열쇠를 쥔 자", date: "2026.12.14", state: "soon",
-      thumb: "img/teaser2.jpg?v=3",
+      thumb: "img/ep2thumb.jpg",
       teaser: "밤이 된 궁궐 담장 아래, 서연은 등불을 든 수문장들과 마주 선다. “이 문을 열 수 있는 건, 이 세상에 저 하나뿐입니다.”",
       note: "12월 14일 공개 예정"
     },
     {
       no: 3, title: "왕의 눈에 들다", date: "2026.12.21", state: "soon",
-      thumb: "img/teaser3.jpg?v=3",
+      thumb: "img/ep3thumb.jpg",
       teaser: "궁중 공방에 들어선 서연. 톱니와 구리관으로 만든 첫 기계가 한지 창호 사이 햇빛 아래에서 돌기 시작한다.",
       note: "12월 21일 공개 예정"
+    },
+    {
+      no: 4, title: "공방의 첫 불꽃", date: "2026.12.28", state: "soon",
+      thumb: "img/ep4thumb.jpg",
+      teaser: "텃세와 몫의 구조. 서연은 말 대신 기록을 꺼낸다. “숫자는 사람을 편들지 않습니다. 그래서 공평합니다.”",
+      note: "12월 28일 공개 예정"
+    },
+    {
+      no: 5, title: "군기시의 밤", date: "2027.01.04", state: "soon",
+      thumb: "img/ep5thumb.jpg",
+      teaser: "무기 창고의 총통이 터졌다. 관리들은 “청에서 사면 된다”고 말한다. 서연은 창고 문을 연다.",
+      note: "1월 4일 공개 예정"
+    },
+    {
+      no: 6, title: "녹슨 총통", date: "2027.01.11", state: "soon",
+      thumb: "img/ep6thumb.jpg",
+      teaser: "첫 발은 성공, 두 번째가 터진다. 제 계산이 틀렸다 — 조선 숯은 산마다 달랐다.",
+      note: "1월 11일 공개 예정"
+    },
+    {
+      no: 7, title: "값의 무게", date: "2027.01.18", state: "soon",
+      thumb: "img/ep7thumb.jpg",
+      teaser: "값이 오르고 사람이 몰린다. 이방이 돌아와 상인들을 협박하지만, 시장은 광장에서 투표한다.",
+      note: "1월 18일 공개 예정"
+    },
+    {
+      no: 8, title: "상단의 역습", date: "2027.01.25", state: "soon",
+      thumb: "img/ep8thumb.jpg",
+      teaser: "송상단이 쇠값을 반값으로 떨어뜨린다. 반값 쇠가 반나절 만에 부러지는 것을, 저잣거리 전체가 본다.",
+      note: "1월 25일 공개 예정"
+    },
+    {
+      no: 9, title: "암행어사, 서준", date: "2027.02.01", state: "soon",
+      thumb: "img/ep9thumb.jpg",
+      teaser: "처마 밑의 남자가 이름을 밝힌다. “이 여자는 내가 감시한다.” 그 말이 그녀를 품었다.",
+      note: "2월 1일 공개 예정"
+    },
+    {
+      no: 10, title: "판을 뒤집는 자", date: "2027.02.08", state: "soon",
+      thumb: "img/ep10thumb.jpg",
+      teaser: "이방이 끌려간다. 저잣거리의 마지막 사이다, 그리고 궁궐로 가는 가마.",
+      note: "2월 8일 공개 예정"
     }
   ],
   picks: [
     { n: "서연", t: "27세 · 화학·소재공학 연구원", d: "사고로 1792년 한양에 떨어진 현대인. 쇠와 불, 온도를 아는 손." },
-    { n: "늙은 대장장이", t: "한양 최고의 야장(冶匠)", d: "대대로 물려받은 가게를 지키려는 노인. 서연의 첫 조력자." },
+    { n: "막돌", t: "한양 최고의 야장(冶匠)", d: "대대로 물려받은 가게를 지키려는 노인. 서연의 첫 조력자." },
     { n: "이방", t: "저잣거리의 악덕 관리", d: "쇠를 물러 빠졌다며 가게를 빼앗으려는 자. 첫 사이다의 대상." },
-    { n: "선비", t: "정체불명 · 암행어사", d: "비를 맞으며 서연을 지켜본 남자. 다음 화의 열쇠." }
+    { n: "서준", t: "정체불명 · 암행어사", d: "비를 맞으며 서연을 지켜본 남자. 다음 화의 열쇠." }
   ]
 };

@@ -33,7 +33,7 @@ function render() {
     </div>`).join("");
 
   document.getElementById("epCount").textContent =
-    `(${WORK.episodes.length}화 중 1화 공개)`;
+    `(총 ${WORK.totalEpisodes}화 · 1화 공개 · 50컷)`;
 
   document.getElementById("eplist").innerHTML = WORK.episodes.map(ep => {
     const open = ep.state === "open";
