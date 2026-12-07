@@ -46,7 +46,7 @@ function timeAgo(t) {
 (function renderCuts() {
   const box = $("#cuts");
   box.innerHTML = CUTS.map((c, i) => `
-    <img src="img/ep1/${c.f}?v=2" width="${c.w}" height="${c.h}"
+    <img src="img/ep1/${c.f}?v=3" width="${c.w}" height="${c.h}"
          alt="1화 ${i + 1}번째 컷" ${i < 2 ? "" : 'loading="lazy"'} decoding="async">
   `).join("");
 })();
