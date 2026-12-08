@@ -75,10 +75,11 @@ function render() {
   // 최신 회차 기준 표기 갱신
   const cta = document.getElementById("mainCta");
   if (cta) { cta.textContent = `▶ ${LATEST.no}화 보기`; cta.href = "viewer.html?ep=" + LATEST.no; }
+  const stage = LATEST.no >= 10 ? " · 1부 완결" : "";
   const chip = document.getElementById("heroChip");
-  if (chip) chip.textContent = `${LATEST.no}화 ${LATEST.cuts}컷 공개`;
+  if (chip) chip.textContent = `${LATEST.no}화 ${LATEST.cuts}컷 공개${stage}`;
   const total = document.getElementById("totalEp");
-  if (total) total.textContent = `총 ${WORK.totalEpisodes}화 · ${LATEST.no}화 공개(${LATEST.cuts}컷)`;
+  if (total) total.textContent = `총 ${WORK.totalEpisodes}화 · ${LATEST.no}화 공개(${LATEST.cuts}컷)${stage}`;
   const cmtLink = document.getElementById("cmtLink");
   if (cmtLink) {
     cmtLink.textContent = `${LATEST.no}화 댓글 쓰러 가기`;
