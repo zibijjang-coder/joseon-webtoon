@@ -4,8 +4,8 @@
 네이버 웹툰 UI를 모티브로 한 작품 홈 + 세로 스크롤 뷰어(상하단 툴바, 별점, 좋아요, 로컬 댓글, 자동 스크롤).
 
 - 작품 홈: `index.html`
-- 뷰어: `viewer.html?ep=1` ~ `viewer.html?ep=7` (회차별, 현재 7화까지 공개)
-- 컷 이미지: `img/ep1/001.jpg` ~ `050.jpg` … `img/ep7/001.jpg` ~ `050.jpg` (900px 폭)
+- 뷰어: `viewer.html?ep=1` ~ `viewer.html?ep=8` (회차별, 현재 8화까지 공개)
+- 컷 이미지: `img/ep1/001.jpg` ~ `050.jpg` … `img/ep8/001.jpg` ~ `050.jpg` (900px 폭)
 - 회차별 컷 목록: `js/cuts.js` 의 `EP_CUTS` (뷰어가 `?ep=` 값으로 골라 씀)
 
 © 2026 지비. 모든 컷은 창작 이미지입니다.
