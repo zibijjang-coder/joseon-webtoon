@@ -68,16 +68,16 @@ const WORK = {
       teaser: "송상단이 쇠값을 반값으로 떨어뜨린다. 반값 쇠가 반나절 만에 부러지는 것을, 저잣거리 전체가 본다."
     },
     {
-      no: 9, title: "암행어사, 서준", date: "2026.12.14", state: "soon",
-      thumb: "img/ep9thumb.jpg",
-      teaser: "처마 밑의 남자가 이름을 밝힌다. “이 여자는 내가 감시한다.” 그 말이 그녀를 품었다.",
-      note: "12월 14일 공개 예정"
+      no: 9, title: "암행어사, 서준", date: "2026.12.08", state: "open",
+      thumb: "img/ep9thumb.jpg?v=1", cuts: 50,
+      note: "9화 공개 · 50컷",
+      teaser: "어사는 그녀를 먼저 적어 두었다. 그리고 이방의 밀서를, 누구보다 먼저 태웠다."
     },
     {
-      no: 10, title: "판을 뒤집는 자", date: "2026.12.21", state: "soon",
+      no: 10, title: "판을 뒤집는 자", date: "2026.12.14", state: "soon",
       thumb: "img/ep10thumb.jpg",
       teaser: "이방이 끌려간다. 저잣거리의 마지막 사이다, 그리고 궁궐로 가는 가마.",
-      note: "12월 21일 공개 예정"
+      note: "12월 14일 공개 예정"
     }
   ],
   picks: [
